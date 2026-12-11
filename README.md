@@ -1,6 +1,6 @@
 # Anjali Tracker
 
-A full-stack product management application built with **FastAPI**, **React**, and **PostgreSQL**. It lets users manage product records through a web interface and REST API.
+A full-stack Product Management Application built using **FastAPI, React, and PostgreSQL**. Anjali Tracker allows users to manage product records through an interactive web interface and REST API.
 
 ## Features
 
@@ -14,30 +14,44 @@ A full-stack product management application built with **FastAPI**, **React**, a
 
 ## Tech Stack
 
-| Layer | Technology |
+| Category | Technology |
 |---|---|
 | Frontend | React, Axios, CSS |
 | Backend | Python, FastAPI, Pydantic |
 | ORM | SQLAlchemy |
 | Database | PostgreSQL |
+| API Testing | Swagger UI |
+| Server | Uvicorn |
 
 ## Project Structure
 
 ```text
 FastAPI-demo-Proj/
+│
 ├── main.py
 ├── database.py
 ├── databasse_models.py
 ├── models.py
 ├── requirements.txt
 ├── .env.example
+├── .gitignore
+│
 └── frontend/
-    ├── package.json
     ├── public/
-    └── src/
+    ├── src/
+    │   ├── App.js
+    │   ├── App.css
+    │   ├── TaglineSection.js
+    │   ├── TaglineSection.css
+    │   ├── index.js
+    │   └── index.css
+    │
+    └── package.json
 ```
 
-## Run Locally
+## Getting Started
+
+Follow these instructions to run the project locally.
 
 ### Prerequisites
 
@@ -52,60 +66,87 @@ git clone YOUR_GITHUB_REPOSITORY_URL
 cd FastAPI-demo-Proj
 ```
 
-### 2. Configure the database
+### 2. Backend Setup
 
-Create a PostgreSQL database, then copy `.env.example` to `.env` and set your own `DATABASE_URL`.
-
-Example:
-
-```env
-DATABASE_URL=postgresql://USERNAME:PASSWORD@localhost:5432/DATABASE_NAME
-CORS_ORIGINS=http://localhost:3000
-```
-
-Do not commit `.env` or share database credentials.
-
-### 3. Start the backend
-
-Create and activate a virtual environment:
+Create a Python virtual environment:
 
 ```bash
-python -m venv .venv
+python -m venv myenv
 ```
 
-Windows PowerShell:
+Activate the environment.
+
+**Windows PowerShell:**
 
 ```powershell
-.venv\Scripts\Activate.ps1
+myenv\Scripts\Activate.ps1
 ```
 
-Install dependencies and start FastAPI:
+Install the required dependencies:
 
 ```bash
 pip install -r requirements.txt
+```
+
+### 3. Database Configuration
+
+Create a PostgreSQL database.
+
+Create a `.env` file in the root directory using `.env.example` as a reference.
+
+Configure your database connection:
+
+```env
+DATABASE_URL=postgresql://USERNAME:PASSWORD@localhost:5432/DATABASE_NAME
+```
+
+Replace the placeholders with your PostgreSQL credentials and database name.
+
+### 4. Run the Backend
+
+Start the FastAPI server:
+
+```bash
 uvicorn main:app --reload
 ```
 
-Backend: http://localhost:8000
+Backend URL:
 
-Interactive API documentation: http://localhost:8000/docs
+```text
+http://localhost:8000
+```
 
-### 4. Start the frontend
+Interactive API documentation:
 
-Open a second terminal:
+```text
+http://localhost:8000/docs
+```
+
+### 5. Frontend Setup
+
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
+```
+
+Install frontend dependencies:
+
+```bash
 npm install
 ```
 
-Copy `frontend/.env.example` to `frontend/.env` if you need to change the API URL, then run:
+Start the React development server:
 
 ```bash
 npm start
 ```
 
-Frontend: http://localhost:3000
+Frontend URL:
+
+```text
+http://localhost:3000
+```
 
 ## API Endpoints
 
@@ -126,8 +167,6 @@ Frontend: http://localhost:3000
 | `CORS_ORIGINS` | Comma-separated allowed frontend origins |
 | `REACT_APP_API_URL` | Backend URL used by the React frontend |
 
-## Notes
+## Author
 
-- The database schema is created by the application when it starts.
-- The application seeds a few sample products when the product table is empty.
-- For deployment, configure environment variables in your hosting provider. Do not upload `.env` files, passwords, or database credentials.
+**Anjali❤️**
