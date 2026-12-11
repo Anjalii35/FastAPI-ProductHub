@@ -1,4 +1,4 @@
-# Anjali Tracker
+# Anjali Tracker - Product Inventory Management
 
 A full-stack Product Management Application built using **FastAPI, React, and PostgreSQL**. Anjali Tracker allows users to manage product records through an interactive web interface and REST API.
 
@@ -10,7 +10,6 @@ A full-stack Product Management Application built using **FastAPI, React, and Po
 - Track product prices and quantities
 - REST API built with FastAPI
 - PostgreSQL database integration using SQLAlchemy
-- React frontend with Axios
 
 ## Tech Stack
 
@@ -34,18 +33,9 @@ FastAPI-demo-Proj/
 ├── models.py
 ├── requirements.txt
 ├── .env.example
-├── .gitignore
-│
 └── frontend/
     ├── public/
     ├── src/
-    │   ├── App.js
-    │   ├── App.css
-    │   ├── TaglineSection.js
-    │   ├── TaglineSection.css
-    │   ├── index.js
-    │   └── index.css
-    │
     └── package.json
 ```
 
@@ -152,7 +142,6 @@ http://localhost:3000
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/` | Welcome message |
 | GET | `/products` | Get all products |
 | GET | `/product/{id}` | Get a product by ID |
 | POST | `/products` | Create a product |
